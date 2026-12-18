@@ -1,0 +1,336 @@
+{
+  "GroupDetailList": [
+    {
+      "GroupName": "Admins",
+      "Arn": "arn:aws:iam::111122223333:group/Admins",
+      "CreateDate": "2024-03-01T09:00:00Z",
+      "GroupPolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ]
+    },
+    {
+      "GroupName": "Developers",
+      "Arn": "arn:aws:iam::111122223333:group/Developers",
+      "CreateDate": "2024-03-01T09:00:00Z",
+      "GroupPolicyList": [
+        {
+          "PolicyName": "dev-s3-and-ec2",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "S3Everything",
+                "Effect": "Allow",
+                "Action": "s3:*",
+                "Resource": "*"
+              },
+              {
+                "Sid": "ReadEc2",
+                "Effect": "Allow",
+                "Action": "ec2:Describe*",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "UserDetailList": [
+    {
+      "UserName": "ops-breakglass",
+      "Arn": "arn:aws:iam::111122223333:user/ops-breakglass",
+      "CreateDate": "2024-03-02T10:00:00Z",
+      "PasswordLastUsed": "2026-06-01T08:12:00Z",
+      "GroupList": [
+        "Admins"
+      ],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "UserName": "priya.dev",
+      "Arn": "arn:aws:iam::111122223333:user/priya.dev",
+      "CreateDate": "2025-02-10T10:00:00Z",
+      "PasswordLastUsed": "2026-12-17T16:40:00Z",
+      "GroupList": [
+        "Developers"
+      ],
+      "UserPolicyList": [
+        {
+          "PolicyName": "lambda-experiments",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "lambda:CreateFunction",
+                  "lambda:InvokeFunction"
+                ],
+                "Resource": "*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": "iam:PassRole",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "UserName": "ci-bot",
+      "Arn": "arn:aws:iam::111122223333:user/ci-bot",
+      "CreateDate": "2025-06-01T10:00:00Z",
+      "LastUsed": "2026-12-18T02:00:00Z",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "ci-policy-updates",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:GetPolicy",
+                  "iam:CreatePolicyVersion"
+                ],
+                "Resource": "arn:aws:iam::111122223333:policy/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "UserName": "analyst.ro",
+      "Arn": "arn:aws:iam::111122223333:user/analyst.ro",
+      "CreateDate": "2025-09-01T10:00:00Z",
+      "PasswordLastUsed": "2026-12-16T11:00:00Z",
+      "GroupList": [],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "RoleDetailList": [
+    {
+      "RoleName": "app-reader",
+      "Arn": "arn:aws:iam::111122223333:role/app-reader",
+      "CreateDate": "2025-04-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-18T01:00:00Z"
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "read-config",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "secretsmanager:GetSecretValue",
+                  "ssm:GetParameter"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "RoleName": "vendor-audit",
+      "Arn": "arn:aws:iam::111122223333:role/vendor-audit",
+      "CreateDate": "2025-08-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::444455556666:root"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-10T00:00:00Z"
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "ReadOnlyAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+        }
+      ]
+    },
+    {
+      "RoleName": "partner-upload",
+      "Arn": "arn:aws:iam::111122223333:role/partner-upload",
+      "CreateDate": "2026-01-15T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "*"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-12T00:00:00Z"
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "upload-only",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::acme-partner-drop/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "RoleName": "old-deploy",
+      "Arn": "arn:aws:iam::111122223333:role/old-deploy",
+      "CreateDate": "2025-01-20T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "codebuild.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RoleLastUsed": {},
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "PowerUserAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/PowerUserAccess"
+        }
+      ]
+    },
+    {
+      "RoleName": "data-pipeline",
+      "Arn": "arn:aws:iam::111122223333:role/data-pipeline",
+      "CreateDate": "2025-05-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "glue.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-18T03:00:00Z"
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "pipeline-s3-kms",
+          "PolicyArn": "arn:aws:iam::111122223333:policy/pipeline-s3-kms"
+        }
+      ]
+    }
+  ],
+  "Policies": [
+    {
+      "PolicyName": "pipeline-s3-kms",
+      "Arn": "arn:aws:iam::111122223333:policy/pipeline-s3-kms",
+      "DefaultVersionId": "v2",
+      "PolicyVersionList": [
+        {
+          "VersionId": "v2",
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "s3:PutObject"
+                ],
+                "Resource": "arn:aws:s3:::acme-raw-data/*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": "s3:ListBucket",
+                "Resource": "arn:aws:s3:::acme-raw-data"
+              },
+              {
+                "Effect": "Allow",
+                "Action": "kms:Decrypt",
+                "Resource": "*",
+                "Condition": {
+                  "StringEquals": {
+                    "kms:ViaService": "s3.ap-south-1.amazonaws.com"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": false,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "s3:*",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
